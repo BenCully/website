@@ -153,6 +153,14 @@ export const projects = [
     href: "/used-cars",
   },
   {
+    name: "Parlay Slate",
+    summary:
+      "2- and 3-leg moneyline parlays for football, soccer, hockey, basketball, baseball, and Formula 1, priced from FanDuel, DraftKings, BetMGM, and Caesars.",
+    language: "TypeScript",
+    year: "2026",
+    href: "https://parlay.bencully.com",
+  },
+  {
     name: "Vampire Survivors Evolution Finder",
     summary:
       "Offline search over the evolution chart: weapons, passives, evolved items, and 224 characters, with recipe previews and a zoomable chart.",
@@ -177,4 +185,6 @@ export const projects = [
 ] as const
 
 // Header menu, in this order. The work section still lists every project.
-export const menuProjects = projects.filter((project) => project.href === "/used-cars")
+export const menuProjects = projects.filter(
+  (project) => project.href === "/used-cars" || project.href === "https://parlay.bencully.com",
+)

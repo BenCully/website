@@ -230,39 +230,45 @@ function ProjectsMenu() {
         hidden={!open}
         className="absolute top-[calc(100%+4px)] left-0 z-30 m-0 w-max max-w-[calc(100vw-2rem)] min-w-56 list-none bg-paper p-1.5 text-ink shadow-[0_18px_40px_-18px_rgba(26,24,20,0.45)] max-md:right-4 max-md:left-4 max-md:w-auto max-md:max-w-none max-md:min-w-0"
       >
-        {menuProjects.map((project, index) => (
-          <li key={project.href} role="none">
-            <a
-              ref={(node) => {
-                itemRefs.current[index] = node
-              }}
-              role="menuitem"
-              tabIndex={-1}
-              href={project.href}
-              className="flex min-h-11 items-center px-3 text-[0.95rem] text-ink no-underline hover:bg-mark focus-visible:bg-mark focus-visible:outline-pine"
-              onClick={() => setOpen(false)}
-              onKeyDown={(event) => {
-                if (event.key === "ArrowDown") {
-                  event.preventDefault()
-                  focusItem(index + 1)
-                } else if (event.key === "ArrowUp") {
-                  event.preventDefault()
-                  focusItem(index - 1)
-                } else if (event.key === "Home") {
-                  event.preventDefault()
-                  focusItem(0)
-                } else if (event.key === "End") {
-                  event.preventDefault()
-                  focusItem(menuProjects.length - 1)
-                } else if (event.key === "Tab") {
-                  setOpen(false)
-                }
-              }}
-            >
-              {project.name}
-            </a>
-          </li>
-        ))}
+        {menuProjects.map((project, index) => {
+          const external = !project.href.startsWith("/")
+          return (
+            <li key={project.href} role="none">
+              <a
+                ref={(node) => {
+                  itemRefs.current[index] = node
+                }}
+                role="menuitem"
+                tabIndex={-1}
+                href={project.href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noreferrer" : undefined}
+                className="flex min-h-11 items-center px-3 text-[0.95rem] text-ink no-underline hover:bg-mark focus-visible:bg-mark focus-visible:outline-pine"
+                onClick={() => setOpen(false)}
+                onKeyDown={(event) => {
+                  if (event.key === "ArrowDown") {
+                    event.preventDefault()
+                    focusItem(index + 1)
+                  } else if (event.key === "ArrowUp") {
+                    event.preventDefault()
+                    focusItem(index - 1)
+                  } else if (event.key === "Home") {
+                    event.preventDefault()
+                    focusItem(0)
+                  } else if (event.key === "End") {
+                    event.preventDefault()
+                    focusItem(menuProjects.length - 1)
+                  } else if (event.key === "Tab") {
+                    setOpen(false)
+                  }
+                }}
+              >
+                {project.name}
+                {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
+              </a>
+            </li>
+          )
+        })}
       </ul>
     </li>
   )
